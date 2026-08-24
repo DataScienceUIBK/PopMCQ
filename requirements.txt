@@ -1,0 +1,10 @@
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3
+pandas>=2.0
+pyarrow>=12.0
+tqdm>=4.65
+
+# Only needed to run new evaluations (popmcq.evaluate), not for metrics/PopDebias.
+torch>=2.0
+transformers>=4.40

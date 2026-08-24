@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+.DS_Store
+
+# Local evaluation output. The released predictions in results/predictions/
+# and the summary in results/popmcq_results.csv are tracked.
+/results_table.csv
+/results/*/s[1-6]/
