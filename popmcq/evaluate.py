@@ -157,7 +157,11 @@ def main():
     model.eval()
 
     for path in args.data:
-        dataset_name = os.path.basename(path).split("_mcq")[0]
+        # Strip the extension before the "_mcq" split, otherwise a file that
+        # does not follow the *_mcq_* convention (e.g. popmcq.json) yields an
+        # output directory with ".json" baked into its name.
+        stem = os.path.splitext(os.path.basename(path))[0]
+        dataset_name = stem.split("_mcq")[0] or stem
         with open(path, encoding="utf-8") as f:
             dataset = json.load(f)
         logger.info("%s: %d questions", dataset_name, len(dataset))

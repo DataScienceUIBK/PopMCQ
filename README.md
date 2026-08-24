@@ -27,7 +27,7 @@ They disagree often. Under the hardest setting, models pick a popular-but-wrong 
 |---|---|---|
 | **PopMCQ** | 73,260 MCQ items — 12,210 questions × 6 strategies | [🤗 Hub](https://huggingface.co/datasets/DataScience-UIBK/PopMCQ) |
 | **PopDebias** | training-free popularity-prior correction | [`popmcq/popdebias.py`](popmcq/popdebias.py) |
-| **Predictions** | every model's output on every item | [`results/predictions/`](results/predictions) |
+| **Predictions** | every model's output on every item, self-contained | [`results/predictions/`](results/predictions) |
 
 ---
 
@@ -68,7 +68,7 @@ from popmcq import load_records, PopDebias, PopDebiasConfig
 from popmcq.metrics import aggregate_metrics
 
 recs = load_records("results/predictions/musique_qa.parquet",
-                    "data/musique_qa_mcq_hypothesis_FIXED.json",
+                    "results/predictions/items.parquet",
                     model="DeepSeek-V2-Lite", strategy="s2")
 
 print(aggregate_metrics(recs))                    # acc 31.1 · ρ −0.89 · HPSR 66.0
@@ -91,11 +91,11 @@ python -m popmcq.evaluate \
 ### Verify the whole paper
 
 ```bash
-python scripts/reproduce_paper.py --results-dir results/ --out results_table.csv
+python scripts/reproduce_paper.py
 # 27/27 checks passed
 ```
 
-Each headline value is asserted against the published one; the script exits non-zero on any drift.
+No arguments, no downloads — it runs off the predictions in this repo. Each headline value is asserted against the published one and the script exits non-zero on any drift. Add `--results-dir <dir>` to score your own evaluation dumps instead.
 
 ---
 
@@ -133,7 +133,7 @@ Largest single gain: **+54.1 pp** (MuSiQue · S2 · DeepSeek-V2-Lite, 31.1 → 8
 
 📁 **Per-model tables** for all 22 models × 4 datasets × 6 strategies: [`results/README.md`](results/README.md)
 📁 **Machine-readable:** [`results/popmcq_results.csv`](results/popmcq_results.csv) — 528 rows
-📁 **Raw predictions:** [`results/predictions/*.parquet`](results/predictions) — 1.6 M rows, every model on every item
+📁 **Raw predictions:** [`results/predictions/`](results/predictions) — 1.6 M rows, every model on every item, plus `items.parquet` with per-option popularity and gold index. 13 MB total, and enough to recompute every number in the paper offline.
 
 ---
 
@@ -176,7 +176,7 @@ popmcq/
 results/
   README.md          per-model tables, all datasets and strategies
   popmcq_results.csv 528 cells, machine-readable
-  predictions/       raw model outputs (parquet)
+  predictions/       raw model outputs + items.parquet (popularity, gold index)
 scripts/
   reproduce_paper.py asserts every headline number
 MODELS.txt           the 22 evaluated models

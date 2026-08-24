@@ -21,6 +21,7 @@ single forward pass.
 from __future__ import annotations
 
 import math
+import warnings
 from dataclasses import dataclass, field
 from typing import Optional, Sequence
 
@@ -137,6 +138,8 @@ class PopDebias:
         self.avg_bias_strength: float = 0.1
         self.beta: float = self.config.beta
         self.calibration_ids: set = set()
+        self._fitted: bool = False
+        self._warned_unfitted: bool = False
 
     # ---------------------------------------------------------------- calibration
 
@@ -168,6 +171,7 @@ class PopDebias:
         positive = [v for v in y if v > 0]
         self.avg_bias_strength = float(np.mean(positive)) if positive else 0.1
 
+        self._fitted = True
         if self.config.fit_beta:
             self.beta = self._search_beta(records)
         return self
@@ -245,6 +249,16 @@ class PopDebias:
 
         Returns (debiased_probs, info) where info carries b, gamma and psi.
         """
+        if not self._fitted and not self._warned_unfitted:
+            self._warned_unfitted = True
+            warnings.warn(
+                "PopDebias.transform() called before fit(): falling back to the "
+                "bounded heuristic for bias strength (paper Eq. 4). This is a "
+                "valid zero-resource mode, but it is NOT the configuration behind "
+                "the published numbers and is typically several points weaker. "
+                "Call fit(calibration_records) or fit_from_pool(records) first.",
+                UserWarning, stacklevel=2)
+
         p = _normalize(np.asarray(probs, dtype=float))
         pops = np.asarray(popularities, dtype=float)
         K = len(p)
