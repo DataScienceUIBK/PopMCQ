@@ -6,7 +6,7 @@
 
 Abdelrahman Abdallah · Mohammed Ali · Bhawna Piryani · Mahmoud Abdalla · Adam Jatowt
 
-[![EMNLP 2026](https://img.shields.io/badge/EMNLP-2026%20Main-b31b1b.svg)](https://2026.emnlp.org/)
+[![EMNLP 2026](https://img.shields.io/badge/EMNLP-2026%20Main-b31b1b.svg)](https://arxiv.org/abs/2608.29257)
 [![Dataset](https://img.shields.io/badge/🤗%20Dataset-PopMCQ-yellow.svg)](https://huggingface.co/datasets/DataScience-UIBK/PopMCQ)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
