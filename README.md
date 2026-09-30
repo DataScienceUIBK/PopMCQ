@@ -205,14 +205,11 @@ One forward pass over the prompt, then a softmax restricted to the next-token id
 ## 📖 Citation
 
 ```bibtex
-@inproceedings{abdallah2026popmcq,
-  title     = {Large Language Models Systematically Favor Popular Options:
-               Evidence and Mitigation Across {MCQ}s},
-  author    = {Abdallah, Abdelrahman and Ali, Mohammed and Piryani, Bhawna and
-               Abdalla, Mahmoud and Jatowt, Adam},
-  booktitle = {Proceedings of the 2026 Conference on Empirical Methods in
-               Natural Language Processing},
-  year      = {2026}
+@article{abdallah2026large,
+  title={Large Language Models Systematically Favor Popular Options: Evidence and Mitigation Across MCQs},
+  author={Abdallah, Abdelrahman and Ali, Mohammed and Piryani, Bhawna and Abdalla, Mahmoud and Jatowt, Adam},
+  journal={arXiv preprint arXiv:2608.29257},
+  year={2026}
 }
 ```
 
